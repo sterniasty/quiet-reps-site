@@ -1,0 +1,48 @@
+/* Kolory i fonty jak w aplikacji (scripts/make_assets.py). */
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --bg: #EDF1F0; --surface: #FAFCFB; --ink: #13201D; --ink2: #44534F; --muted: #6C7C77; --line: #D3DCD9;
+  --accent: #0A6C5C; --accentSoft: #D3EAE3; --warn: #9A3223; --warnSoft: #F5E0DB;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1312; --surface: #151D1B; --ink: #E2EAE7; --ink2: #B0BEBA; --muted: #80908B; --line: #25302D;
+    --accent: #3DC1A4; --accentSoft: #12372F; --warn: #F08B79; --warnSoft: #3A1D18;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink2);
+  font: 400 17px/1.55 "Public Sans", -apple-system, system-ui, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 56px; }
+.eyebrow {
+  font: 600 12px/1.2 "Public Sans", sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+  margin: 0 0 6px;
+}
+h1 {
+  font-family: "Archivo", sans-serif; font-weight: 760; font-stretch: 116%; font-variation-settings: "wdth" 116, "wght" 760;
+  font-size: 34px; line-height: 1.1; color: var(--ink); margin: 0 0 20px;
+}
+h2 {
+  font-family: "Archivo", sans-serif; font-weight: 700; font-stretch: 108%; font-variation-settings: "wdth" 108, "wght" 700;
+  font-size: 20px; line-height: 1.25; color: var(--ink); margin: 0 0 8px;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 0 0 14px;
+}
+.card.warn { background: var(--warnSoft); border-color: transparent; }
+.card.warn h2 { color: var(--warn); }
+.card p { margin: 0 0 10px; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+ul { padding-left: 1.2em; margin: 0 0 10px; }
+a { color: var(--accent); }
+.lang { font-size: 15px; margin: 0 0 24px; }
+.lang a { margin-right: 12px; }
+.meta { font-size: 14px; color: var(--muted); }
+footer { font-size: 14px; color: var(--muted); margin-top: 24px; }
